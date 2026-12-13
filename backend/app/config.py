@@ -8,6 +8,11 @@ from dotenv import load_dotenv
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BACKEND_DIR / ".env")
 
+# Vercel Functions have a read-only filesystem except for /tmp. Redirect every
+# writable path (SQLite DB, WMS cache) there so the app boots on import.
+_ON_VERCEL = bool(os.getenv("VERCEL"))
+_WRITABLE_DIR = Path("/tmp/lensa") if _ON_VERCEL else BACKEND_DIR
+
 
 def _get(name: str, default: str = "") -> str:
     value = os.getenv(name)
@@ -30,9 +35,9 @@ MAGMA_SECRET_KEY = _get("MAGMA_SECRET_KEY")
 MAGMA_RESOLVE_IP = _get("MAGMA_RESOLVE_IP")
 MAGMA_RESOLVE_HOST = "vsi.esdm.go.id"
 
-DATA_DIR = Path(_get("MAGMA_DATA_DIR", str(BACKEND_DIR / "data")))
+DATA_DIR = Path(_get("MAGMA_DATA_DIR", str(_WRITABLE_DIR / "data")))
 DB_PATH = Path(_get("MAGMA_DB_PATH", str(DATA_DIR / "magma.sqlite3")))
-WMS_CACHE_DIR = Path(_get("MAGMA_WMS_CACHE_DIR", str(BACKEND_DIR / ".cache" / "wms")))
+WMS_CACHE_DIR = Path(_get("MAGMA_WMS_CACHE_DIR", str(_WRITABLE_DIR / ".cache" / "wms")))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 WMS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -47,10 +52,20 @@ ALLOW_ORIGINS = [s.strip() for s in _get("ALLOW_ORIGINS", "*").split(",") if s.s
 
 # v3.5: status fails closed after this many minutes without a verified fetch.
 FREEZE_MAX_AGE_MIN = _int("FREEZE_MAX_AGE_MIN", 15)
-PUBLIC_BASE_URL = _get("PUBLIC_BASE_URL", "http://localhost:5173").rstrip("/")
+# On Vercel the stable production hostname is provided by the platform so feed
+# links stay correct without extra configuration.
+_VERCEL_HOST = os.getenv("VERCEL_PROJECT_PRODUCTION_URL") or os.getenv("VERCEL_URL")
+_PUBLIC_BASE_DEFAULT = f"https://{_VERCEL_HOST}" if _VERCEL_HOST else "http://localhost:5173"
+PUBLIC_BASE_URL = _get("PUBLIC_BASE_URL", _PUBLIC_BASE_DEFAULT).rstrip("/")
 SNAPSHOT_PATH = Path(_get("MAGMA_SNAPSHOT_PATH", str(DATA_DIR / "snapshot.sqlite")))
 # Arsip versi rekomendasi milik modul data-science (tabel rekomendasi_versi), dipakai Cek SOP.
-VERSI_DB_PATH = Path(_get("LENSA_VERSI_DB_PATH", str(BACKEND_DIR.parent / "data" / "snapshot.sqlite")))
+# Di Vercel arsip ikut bundle service backend (read-only), bukan folder data/ root.
+_VERSI_DB_DEFAULT = (
+    BACKEND_DIR / "data" / "snapshot.sqlite"
+    if _ON_VERCEL
+    else BACKEND_DIR.parent / "data" / "snapshot.sqlite"
+)
+VERSI_DB_PATH = Path(_get("LENSA_VERSI_DB_PATH", str(_VERSI_DB_DEFAULT)))
 OSM_DIR = Path(_get("MAGMA_OSM_DIR", str(DATA_DIR / "osm")))
 AREA_CACHE_TTL = _int("AREA_CACHE_TTL", 21600)
 KAJIAN_RADIUS_DEFAULT_KM = float(_get("KAJIAN_RADIUS_DEFAULT_KM", "10"))
