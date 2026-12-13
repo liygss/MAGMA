@@ -5,9 +5,11 @@ import type {
 } from "../types";
 
 const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-// Dev: backend lokal :8787. Build produksi (Vercel/Caddy): same-origin lewat rewrite /api.
-const fallback = import.meta.env.DEV ? "http://localhost:8787" : "";
-export const API_BASE = (configured || fallback).replace(/\/$/, "");
+const isLocal = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i.test(configured || "");
+const isAbsolute = /^https?:\/\//i.test(configured || "");
+export const API_BASE = import.meta.env.DEV
+  ? (configured && configured !== "/" && !isLocal ? configured.replace(/\/$/, "") : "http://localhost:8787")
+  : (isAbsolute && !isLocal ? configured!.replace(/\/$/, "") : "");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, { headers: { Accept: "application/json", "Content-Type": "application/json" }, ...init });
