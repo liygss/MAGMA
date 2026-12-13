@@ -5,13 +5,19 @@ import { useState, type ReactNode } from "react";
  * komponen menampilkan `cadangan` (ilustrasi SVG buatan kode), jadi tata letak tidak pecah.
  */
 export const ILUSTRASI = {
-  heroLensa: "./ilustrasi/hero-lensa.png",
-  lanskap: ["./ilustrasi/lanskap-1.png", "./ilustrasi/lanskap-2.png", "./ilustrasi/lanskap-3.png", "./ilustrasi/lanskap-4.png", "./ilustrasi/lanskap-5.png"],
-  desa: "./ilustrasi/desa.png",
-  ikonLacak: "./ilustrasi/ikon-lacak.png",
-  ikonTitik: "./ilustrasi/ikon-titik.png",
-  ikonKajian: "./ilustrasi/ikon-kajian.png",
-  ikonCetak: "./ilustrasi/ikon-cetak.png",
+  heroLensa: `${import.meta.env.BASE_URL}ilustrasi/hero-lensa.png`,
+  lanskap: [
+    `${import.meta.env.BASE_URL}ilustrasi/lanskap-1.png`,
+    `${import.meta.env.BASE_URL}ilustrasi/lanskap-2.png`,
+    `${import.meta.env.BASE_URL}ilustrasi/lanskap-3.png`,
+    `${import.meta.env.BASE_URL}ilustrasi/lanskap-4.png`,
+    `${import.meta.env.BASE_URL}ilustrasi/lanskap-5.png`,
+  ],
+  desa: `${import.meta.env.BASE_URL}ilustrasi/desa.png`,
+  ikonLacak: `${import.meta.env.BASE_URL}ilustrasi/ikon-lacak.png`,
+  ikonTitik: `${import.meta.env.BASE_URL}ilustrasi/ikon-titik.png`,
+  ikonKajian: `${import.meta.env.BASE_URL}ilustrasi/ikon-kajian.png`,
+  ikonCetak: `${import.meta.env.BASE_URL}ilustrasi/ikon-cetak.png`,
 };
 
 export function lanskapUntuk(kode: string) {

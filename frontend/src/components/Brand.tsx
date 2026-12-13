@@ -4,7 +4,7 @@ import { cn } from "../lib/format";
 export function BrandMark({ className }: { className?: string; light?: boolean }) {
   return (
     <img
-      src="./logo.jpeg"
+      src={`${import.meta.env.BASE_URL}logo.jpeg`}
       alt="Lensa MAGMA"
       className={cn("h-10 w-10 shrink-0 rounded-[12px] object-cover", className)}
       loading="eager"

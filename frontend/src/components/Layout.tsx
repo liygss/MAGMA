@@ -49,7 +49,7 @@ function clock(d: Date | null) {
 function LogoPill() {
   return (
     <Link to="/" className="kaca flex h-[52px] shrink-0 items-center gap-2.5 whitespace-nowrap rounded-full pl-1.5 pr-5" aria-label="Lensa MAGMA, ke beranda">
-      <img src="./logo.jpeg" alt="" className="h-10 w-10 rounded-full object-cover" />
+      <img src={`${import.meta.env.BASE_URL}logo.jpeg`} alt="" className="h-10 w-10 rounded-full object-cover" />
       <span className="text-[14px] font-extrabold tracking-[0.04em] text-tinta">LENSA MAGMA</span>
     </Link>
   );
@@ -209,7 +209,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-[1240px] border-t border-garis pt-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="flex items-center gap-2.5"><img src="./logo.jpeg" alt="" className="h-9 w-9 rounded-full object-cover" /><span className="text-[14px] font-extrabold tracking-[0.04em]">LENSA MAGMA</span></span>
+            <span className="flex items-center gap-2.5"><img src={`${import.meta.env.BASE_URL}logo.jpeg`} alt="" className="h-9 w-9 rounded-full object-cover" /><span className="text-[14px] font-extrabold tracking-[0.04em]">LENSA MAGMA</span></span>
             <span className="text-[14px] text-tinta-2">Rekomendasi resmi, mudah diikuti.</span>
           </div>
           <nav className="tautan-kaki flex flex-wrap gap-x-6 text-[14px] font-semibold" aria-label="Tautan kaki">

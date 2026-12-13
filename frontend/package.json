@@ -9,7 +9,7 @@
     "typecheck": "tsc -b",
     "lint": "oxlint",
     "preview": "vite preview",
-    "cap:sync": "npm run build && cap sync",
+    "cap:sync": "VITE_BASE=./ npm run build && cap sync",
     "cap:android": "cap open android",
     "cap:ios": "cap open ios"
   },

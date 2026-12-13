@@ -390,5 +390,5 @@ export const FOTO_GUNUNG: Record<string, KreditFoto> = {
 export function fotoGunung(kode?: string | null): (KreditFoto & { src: string }) | null {
   const k = (kode || "").toUpperCase();
   const f = FOTO_GUNUNG[k];
-  return f ? { ...f, src: `./foto/gunung/${k}.jpg` } : null;
+  return f ? { ...f, src: `${import.meta.env.BASE_URL}foto/gunung/${k}.jpg` } : null;
 }
