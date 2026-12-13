@@ -1,0 +1,13 @@
+backend/.venv
+backend/.cache
+backend/data
+!backend/data/snapshot.sqlite
+backend/.pytest_cache
+frontend/node_modules
+frontend/dist
+frontend/android
+frontend/ios
+data
+node_modules
+*.log
+.git

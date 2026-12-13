@@ -5,7 +5,9 @@ import type {
 } from "../types";
 
 const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
-export const API_BASE = (configured || "http://localhost:8787").replace(/\/$/, "");
+// Dev: backend lokal :8787. Build produksi (Vercel/Caddy): same-origin lewat rewrite /api.
+const fallback = import.meta.env.DEV ? "http://localhost:8787" : "";
+export const API_BASE = (configured || fallback).replace(/\/$/, "");
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, { headers: { Accept: "application/json", "Content-Type": "application/json" }, ...init });
